@@ -10,6 +10,8 @@
   "repository": "https://github.com/aeogeosite/aeogeo",
   "license": "MIT",
   "privacyPolicyUrl": "https://aeogeo.site/privacy/",
+  "termsOfServiceUrl": "https://aeogeo.site/terms/",
+  "supportUrl": "https://aeogeo.site/contact/",
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "aeo",
