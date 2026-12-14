@@ -22,7 +22,7 @@ If a Pro tool answers `requires_pro`, say which part of the task needs Pro, fini
 
 ## Tier & tool availability
 
-- **Keyed (Pro/Team):** `lint_html`, `lint_text`, `audit_schema` for local pre-deploy verification; `search_rules`, `fetch_rules`, `get_insights` for current guidance; `scan_url` after deployment.
+- **Keyed (Pro/Team):** `lint_html`, `lint_text`, `audit_schema` for local pre-deploy verification; `search_rules`, `fetch_rules`, `get_insights` for current guidance; `scan_url` after deployment; `get_business_profile` for the customer's reviewed business facts.
 - **Keyless (Free fallback):** If only free tools are available in `tools/list`, use `fetch_sample_rules` for rule guidance and `scan_url` on deployed public URLs.
 
 ## Runbook
@@ -33,7 +33,7 @@ If a Pro tool answers `requires_pro`, say which part of the task needs Pro, fini
    - **Hard technical blockers** (`judge: engine`, `severity: error` — e.g., page-level `noindex`, broken JSON-LD syntax, missing/conflicting canonical, unseen schema claims, blocked AI search crawlers).
    - **Strongly supported improvements** (`confidence: strong | moderate`).
    - **Optional / experimental hypotheses** (`confidence: limited | hypothesis`, `judge: agent`). Do not force optional FAQ schema, Article schema on non-articles, or artificial numeric leads onto prose where they hurt clarity.
-4. Make minimal, reviewable edits that preserve factual accuracy. Never invent prices, ratings, review counts, author credentials, or citations to satisfy a check (`FR-TRUST-8`).
+4. Make minimal, reviewable edits that preserve factual accuracy. Never invent prices, ratings, review counts, author credentials, or citations to satisfy a check (`FR-TRUST-8`). For business facts (name, contact channels, locations, products and services, policies), use `get_business_profile` on a keyed server and use only values whose status is `approved`; ask the customer about the rest. If no profile exists, do not call `create_business_profile`, `update_business_profile`, `approve_business_profile`, `refresh_business_profile` or `delete_business_profile` unless the user asked for it: the workflow, including approval only on the customer's explicit say-so, is in the `aeogeo-audit` skill.
 5. Re-run repository tests and the applicable aeogeo lint tool (`lint_html` / `lint_text` / `audit_schema`) to verify the fix locally. If the change is not deployed yet, do not claim `scan_url` verified production.
 6. Summarize verified technical fixes, semantic edits, skipped/rejected heuristic nags, and any remaining items requiring human sign-off (`propose: true`).
 
@@ -43,4 +43,4 @@ A deterministic pass proves that syntax, crawler policy, or structural hygiene m
 
 ## Safety
 
-Do not invoke `export_report`, `set_retention_webhook`, or production deployment commands unless explicitly requested by the user.
+Do not invoke `export_report`, `set_retention_webhook`, `delete_business_profile`, or production deployment commands unless explicitly requested by the user.

@@ -30,11 +30,11 @@ Documentation: https://aeogeo.site/docs/mcp/
 
 | | Free | Pro ($29/month or $290/year) |
 |---|---|---|
-| Tools | `plan_audit`, `scan_url`, `list_categories`, `fetch_sample_rules`, `get_hook_snippet`, `export_report` | adds `lint_html`, `lint_text`, `audit_schema`, `fetch_rules`, `search_rules`, `get_insights`, `get_changelog`, `scan_site` and more |
+| Tools | `plan_audit`, `scan_url`, `list_categories`, `fetch_sample_rules`, `get_hook_snippet`, `export_report` | adds `lint_html`, `lint_text`, `audit_schema`, `fetch_rules`, `search_rules`, `get_insights`, `get_changelog`, `scan_site`, the six business profile tools (`create_business_profile` and the rest) and more |
 | Scan output | grades plus fixes for failed L0–L3 checks | every check, naming the rule behind each fix; rules come with their sources and confidence |
 
 Plans: https://aeogeo.site/pricing/
 
 ## Data and security
 
-No AI model runs on your content, and scanned pages aren't stored. Details: https://aeogeo.site/docs/security/ and https://aeogeo.site/privacy/
+No AI model runs on your content, and scanned pages aren't stored. On Pro you can ask aeogeo to keep one business profile: the facts your own website states, each with its source page, stored until you delete it. Details: https://aeogeo.site/docs/security/ and https://aeogeo.site/privacy/
